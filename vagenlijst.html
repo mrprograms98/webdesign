@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vragenlijst | MR-PROgrams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg-dark:#050710;--cyan-neon:#00f9ff;--magenta-neon:#ff00ff;--purple-neon:#9d00ff;
+    --whatsapp-green:#25d366;--glass-bg:rgba(10,14,30,.85);
+    --font-main:'Orbitron',sans-serif;--font-sub:'Rajdhani',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-sub);background:var(--bg-dark);color:#fff;overflow-x:hidden;min-height:100vh;font-size:1.05rem}
+  h1,h2,.nav-logo{font-family:var(--font-main)}
+  a{text-decoration:none;color:inherit}
+  [hidden]{display:none!important}
+
+  .bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(0,249,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,0,255,.04) 1px,transparent 1px);
+    background-size:60px 60px}
+  .glow-orb{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(140px);opacity:.28;z-index:-1;pointer-events:none}
+  .orb-1{top:-150px;left:-150px;background:var(--cyan-neon)}
+  .orb-2{bottom:-150px;right:-150px;background:var(--magenta-neon)}
+
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:10001;
+    background:linear-gradient(90deg,var(--cyan-neon),var(--magenta-neon));box-shadow:0 0 10px var(--cyan-neon);transition:width .3s}
+
+  nav{position:fixed;top:0;left:0;width:100%;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;
+    z-index:10000;background:rgba(5,7,16,.8);backdrop-filter:blur(15px);border-bottom:1px solid rgba(0,249,255,.15)}
+  .nav-logo{font-size:1.3rem;font-weight:900;display:flex;align-items:center;gap:10px}
+  .nav-logo span span{color:var(--cyan-neon);text-shadow:0 0 10px var(--cyan-neon)}
+  .nav-logo img{width:44px;height:auto}
+  .nav-step{font-family:var(--font-main);font-size:.75rem;letter-spacing:2px;color:var(--cyan-neon);text-transform:uppercase}
+
+  main{max-width:900px;margin:0 auto;padding:120px 20px 80px}
+  .intro{text-align:center;margin-bottom:40px}
+  .intro h1{font-size:2.4rem;font-weight:900;line-height:1.15;text-transform:uppercase;margin-bottom:15px;
+    background:linear-gradient(135deg,#fff 30%,var(--cyan-neon) 70%,var(--magenta-neon));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .intro p{color:#a0a5c0;font-size:1.2rem;max-width:640px;margin:0 auto}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .badge{font-size:.9rem;padding:6px 14px;border-radius:20px;border:1px solid var(--cyan-neon);color:var(--cyan-neon);background:rgba(0,249,255,.08)}
+
+  #form{counter-reset:stap}
+  .card{background:var(--glass-bg);border:1px solid rgba(0,249,255,.2);border-radius:22px;padding:32px;margin-bottom:26px;
+    box-shadow:0 0 40px rgba(0,0,0,.5);transition:border-color .3s,box-shadow .3s;counter-increment:stap;animation:in .5s ease}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card:focus-within{border-color:var(--magenta-neon);box-shadow:0 0 30px rgba(255,0,255,.15)}
+  .card.start{border-color:var(--cyan-neon);box-shadow:0 0 35px rgba(0,249,255,.18)}
+  .card-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .card-num{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-main);font-weight:900;border:2px solid var(--cyan-neon);box-shadow:0 0 15px rgba(0,249,255,.35)}
+  .card-num::before{content:counter(stap)}
+  .card-head h2{font-size:1.25rem;text-transform:uppercase;letter-spacing:1px}
+  .card-head small{display:block;color:#a0a5c0;font-family:var(--font-sub);font-size:.95rem;letter-spacing:0;text-transform:none;margin-top:2px}
+
+  .q{margin-bottom:24px}
+  .q:last-child{margin-bottom:0}
+  .q>label,.q>.lbl{display:block;font-family:var(--font-main);font-size:.78rem;color:var(--cyan-neon);margin-bottom:9px;letter-spacing:1px;text-transform:uppercase;line-height:1.5}
+  .hint{display:block;font-family:var(--font-sub);text-transform:none;letter-spacing:0;color:#a0a5c0;font-size:.95rem;margin-top:2px}
+
+  .form-control{width:100%;background:rgba(5,7,16,.85);border:1px solid rgba(0,249,255,.2);border-radius:12px;padding:13px 16px;
+    color:#fff;font-family:var(--font-sub);font-size:1.05rem;transition:all .3s}
+  .form-control::placeholder{color:#5f6685}
+  .form-control:focus{outline:none;border-color:var(--magenta-neon);box-shadow:0 0 15px rgba(255,0,255,.4)}
+  textarea.form-control{resize:vertical;min-height:90px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);
+    padding:10px 16px;border-radius:30px;cursor:pointer;font-size:1rem;transition:all .25s;user-select:none}
+  .chip span::before{content:"\f067";font-family:"Font Awesome 6 Free";font-weight:900;font-size:.75rem;color:#a0a5c0}
+  .chip span:hover{background:rgba(0,249,255,.12);border-color:var(--cyan-neon)}
+  .chip input:checked+span{background:rgba(0,249,255,.15);border-color:var(--cyan-neon);color:var(--cyan-neon)}
+  .chip input:checked+span::before{content:"\f00c";color:var(--cyan-neon)}
+  .chip input:focus-visible+span{outline:2px solid var(--magenta-neon);outline-offset:2px}
+  /* eenkeuze-opties met rondje */
+  .chips.single .chip span::before{content:"\f111";font-weight:400;font-size:.7rem}
+  .chips.single .chip input:checked+span::before{content:"\f192";font-weight:900}
+
+  .actions{display:flex;flex-direction:column;gap:14px}
+  .btn{width:100%;padding:18px;border:none;border-radius:14px;color:#fff;font-family:var(--font-main);font-size:.95rem;font-weight:800;
+    text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:12px}
+  .btn-wa{background:linear-gradient(45deg,var(--whatsapp-green),#128c7e);box-shadow:0 0 25px rgba(37,211,102,.35)}
+  .btn-wa:hover{transform:scale(1.02);box-shadow:0 0 40px var(--whatsapp-green)}
+  .btn-ghost{background:rgba(0,249,255,.08);border:1px solid var(--cyan-neon);box-shadow:0 0 15px rgba(0,249,255,.15)}
+  .btn-ghost:hover{background:var(--cyan-neon);color:#000}
+  .note{text-align:center;color:#a0a5c0;font-size:.95rem;margin-top:6px}
+  #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--whatsapp-green);color:#000;font-weight:700;
+    padding:12px 22px;border-radius:30px;opacity:0;pointer-events:none;transition:all .4s;z-index:10002;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{text-align:center;color:#6c7292;padding:30px 20px;border-top:1px solid rgba(0,249,255,.12);font-size:.95rem}
+
+  @media(max-width:768px){
+    nav{padding:12px 18px}
+    .nav-logo .logo-text{display:none}
+    main{padding:100px 14px 60px}
+    .intro h1{font-size:1.6rem}
+    .intro p{font-size:1.05rem}
+    .card{padding:22px 18px;border-radius:18px}
+    .card-head h2{font-size:1rem}
+    .chip span{padding:9px 13px;font-size:.95rem}
+    .btn{font-size:.8rem;letter-spacing:1px;padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb orb-1"></div>
+<div class="glow-orb orb-2"></div>
+<div id="progress"></div>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="shield.png" alt="MR-PROgrams" onerror="this.style.display='none'">
+    <span class="logo-text">MR-PRO<span>grams</span></span>
+  </a>
+  <div class="nav-step" id="navStep">0 ingevuld</div>
+</nav>
+
+<main>
+  <div class="intro">
+    <h1>Vertel ons wat je nodig hebt</h1>
+    <p>Kies eerst wat je wilt. Daarna laten we alleen de vragen zien die erbij horen. Alles is optioneel: sla over wat je niet weet.</p>
+    <div class="badges">
+      <span class="badge"><i class="fa-solid fa-hand-pointer"></i> Gewoon aantikken</span>
+      <span class="badge"><i class="fa-solid fa-circle-check"></i> Alles optioneel</span>
+      <span class="badge"><i class="fa-brands fa-whatsapp"></i> Verstuur via WhatsApp</span>
+    </div>
+  </div>
+
+  <form id="form" novalidate></form>
+
+  <div class="card" style="counter-increment:none">
+    <div class="actions">
+      <button type="button" class="btn btn-wa" id="sendBtn"><i class="fa-brands fa-whatsapp"></i> Verstuur via WhatsApp</button>
+      <button type="button" class="btn btn-ghost" id="copyBtn"><i class="fa-regular fa-copy"></i> Kopieer antwoorden</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Alles wissen</button>
+    </div>
+    <p class="note">Er opent een WhatsApp-bericht met je antwoorden. Druk daar nog op verzenden.</p>
+  </div>
+</main>
+
+<footer>&copy; 2026 MR-PROgrams | Eindhoven</footer>
+<div id="toast"></div>
+
+<script>
+/* ===== INSTELLINGEN ===== */
+const WHATSAPP_NUMMER = "31640800585";   // zonder + of 0
+const OPSLAG_SLEUTEL  = "mrp_vragenlijst_algemeen";
+
+/* Namen van de diensten (worden ook gebruikt om secties te tonen) */
+const D_NIEUW="Nieuwe website laten bouwen", D_REDESIGN="Bestaande website vernieuwen (redesign)",
+      D_SEO="Beter gevonden worden in Google (SEO)", D_BEREIK="Bereik vergroten (social media / advertenties)",
+      D_SHOP="Webshop", D_KLOK="In- en uitkloksysteem", D_SOFT="Maatwerk software / app",
+      D_SEC="Beveiliging & cyber security check", D_ONDER="Onderhoud & beheer van mijn website";
+
+/* type: text | textarea | chips (meerdere) | single (één keuze)
+   show: sectie alleen tonen als minstens één van deze diensten gekozen is (leeg = altijd) */
+const SECTIES = [
+  { id:"start", cls:"start", titel:"Waar kunnen we mee helpen?", sub:"Kies alles wat past, meerdere antwoorden mogen", vragen:[
+    {id:"dienst", type:"chips", label:"Wat wil je laten doen?", opts:[D_NIEUW,D_REDESIGN,D_SEO,D_BEREIK,D_SHOP,D_KLOK,D_SOFT,D_SEC,D_ONDER,"Weet ik nog niet, adviseer mij"]},
+    {id:"doel", type:"chips", label:"Wat wil je bereiken?", opts:["Meer klanten","Meer aanvragen / offertes","Meer telefoontjes of WhatsApp","Meer bekendheid","Professionelere uitstraling","Online producten verkopen","Tijd besparen","Meer vertrouwen opbouwen","Beter dan concurrenten zijn"]},
+    {id:"anders", type:"textarea", label:"Iets anders in gedachten?", ph:"Vertel het in je eigen woorden"}
+  ]},
+  { id:"bedrijf", titel:"Over jou en je bedrijf", sub:"Zo weten we met wie we praten", vragen:[
+    {id:"naam", type:"text", label:"Naam bedrijf", ph:"Bedrijfsnaam"},
+    {id:"contact", type:"text", label:"Contactpersoon", ph:"Voor- en achternaam"},
+    {id:"tel", type:"text", label:"Telefoon / WhatsApp", ph:"06 12345678"},
+    {id:"mail", type:"text", label:"E-mailadres", ph:"naam@bedrijf.nl"},
+    {id:"branche", type:"chips", label:"In welke branche zit je?", opts:["Rijschool","Horeca","Bouw & installatie","Zorg & welzijn","Beauty & kapper","Winkel / retail","Auto & transport","Zakelijke dienstverlening","Techniek","Onderwijs & training","ZZP / freelancer","Anders"]},
+    {id:"grootte", type:"single", label:"Hoe groot is het bedrijf?", opts:["Alleen ik","2–5 mensen","6–20 mensen","Meer dan 20"]},
+    {id:"sinds", type:"single", label:"Hoe lang bestaat het bedrijf?", opts:["Net gestart","1–5 jaar","5–10 jaar","Langer dan 10 jaar"]},
+    {id:"gebied", type:"single", label:"Waar werk je voor klanten?", opts:["In mijn stad","In de regio","Heel Nederland","Ook buitenland"]},
+    {id:"plaatsen", type:"text", label:"Welke plaatsen of regio's?", ph:"Bijv. Eindhoven, Veldhoven, Best"}
+  ]},
+  { id:"huidig", show:[D_REDESIGN,D_SEO,D_BEREIK,D_ONDER,D_SEC], titel:"Je huidige website", sub:"Waar staat het nu?", vragen:[
+    {id:"url", type:"text", label:"Adres van je website", ph:"www.jouwbedrijf.nl"},
+    {id:"beheerder", type:"single", label:"Wie beheert de website nu?", opts:["Ik zelf","Een bedrijf / freelancer","Weet ik niet"]},
+    {id:"toegang", type:"single", label:"Heb je de inloggegevens (website, domein, hosting)?", opts:["Ja, alles","Een deel","Nee","Weet ik niet"]},
+    {id:"probleem", type:"chips", label:"Wat is er mis met de huidige website?", opts:["Wordt slecht gevonden","Ziet er verouderd uit","Is traag","Werkt slecht op mobiel","Moeilijk aan te passen","Levert weinig aanvragen op","Onoverzichtelijk","Niet veilig (geen slotje)","Weet ik niet"]}
+  ]},
+  { id:"web", show:[D_NIEUW,D_REDESIGN], titel:"De website zelf", sub:"Wat moet erop komen?", vragen:[
+    {id:"typeweb", type:"single", label:"Wat voor website heb je nodig?", opts:["Eén pagina (compact)","Bedrijfswebsite (3–5 pagina's)","Uitgebreid (6+ pagina's)","Portfolio / showcase","Met blog / nieuws","Landingspagina voor advertenties","Advies gewenst"]},
+    {id:"paginas", type:"chips", label:"Welke pagina's wil je?", opts:["Home","Over ons","Diensten","Prijzen / pakketten","Portfolio / projecten","Team","Reviews","Veelgestelde vragen","Blog / nieuws","Contact","Vacatures"]},
+    {id:"functies", type:"chips", label:"Welke functies wil je?", opts:["Contactformulier","Offerte-aanvraag","Afspraak / reservering boeken","WhatsApp-knop","Bel-knop","Google Maps","Reviews tonen","Fotogalerij","Video","Inlogomgeving voor klanten","Nieuwsbrief aanmelding","Meerdere talen","Cookiemelding (AVG)"]},
+    {id:"teksten", type:"single", label:"Wie levert de teksten?", opts:["Ik lever ze aan","Graag laten schrijven","Huidige teksten hergebruiken","Beetje van allebei"]},
+    {id:"beeld", type:"chips", label:"Wat heb je al?", opts:["Logo","Huisstijl / kleuren","Eigen foto's","Video's","Teksten","Niets, graag voorbeelden","Weet ik niet"]},
+    {id:"beheerzelf", type:"single", label:"Wil je zelf dingen kunnen aanpassen?", opts:["Ja, zelf aanpassen","Nee, jullie doen het","Weet ik niet"]}
+  ]},
+  { id:"ontwerp", show:[D_NIEUW,D_REDESIGN,D_SHOP], titel:"Uitstraling", sub:"Hoe moet het eruitzien?", vragen:[
+    {id:"stijl", type:"chips", label:"Welke stijl past bij je?", opts:["Strak & zakelijk","Modern & fris","Jong & energiek","Betrouwbaar & rustig","Donker & stoer","Licht & helder","Luxe & exclusief","Speels & kleurrijk"]},
+    {id:"kleur", type:"chips", label:"Voorkeurskleuren", opts:["Blauw","Groen","Rood","Oranje","Geel","Paars","Zwart / wit","Kleuren van mijn logo","Maakt niet uit"]},
+    {id:"voorbeeld", type:"textarea", label:"Websites die je mooi vindt", hint:"Plak gerust links", ph:"www.voorbeeld.nl"}
+  ]},
+  { id:"seo", show:[D_SEO,D_NIEUW,D_REDESIGN], titel:"Gevonden worden in Google", sub:"SEO", vragen:[
+    {id:"seoonderdeel", type:"chips", label:"Wat wil je laten doen?", opts:["Zoekwoordonderzoek","Technische SEO","Teksten optimaliseren","Lokale SEO (in mijn regio)","Google Bedrijfsprofiel opzetten","Websnelheid verbeteren","Linkbuilding","Maandelijkse rapportage","Advies gewenst"]},
+    {id:"zoek", type:"textarea", label:"Waarop zouden klanten je moeten vinden?", hint:"Max. 5 voorbeelden", ph:"Bijv. rijschool Eindhoven, spoedcursus"},
+    {id:"conc", type:"textarea", label:"Wie staan er nu boven jou?", hint:"Namen of websites, mag leeg", ph:"Bedrijf X, Bedrijf Y"},
+    {id:"uniek", type:"textarea", label:"Wat maakt jouw bedrijf anders of beter?", ph:"Bijv. ervaring, prijs, persoonlijke aanpak, snelle service"},
+    {id:"gmb", type:"single", label:"Heb je een Google Bedrijfsprofiel?", opts:["Ja","Nee","Weet ik niet"]},
+    {id:"reviews", type:"single", label:"Hoeveel Google-reviews heb je?", opts:["Geen","1–10","10–50","Meer dan 50"]},
+    {id:"analytics", type:"single", label:"Gebruik je Google Analytics of Search Console?", opts:["Ja","Nee","Weet ik niet"]}
+  ]},
+  { id:"bereik", show:[D_BEREIK], titel:"Bereik vergroten", sub:"Social media en advertenties", vragen:[
+    {id:"kanalen", type:"chips", label:"Welke kanalen interesseren je?", opts:["Google Ads","Instagram","TikTok","Facebook","YouTube","LinkedIn","E-mailmarketing","Reviews verzamelen","Blog / content","Video's laten maken","Advies gewenst"]},
+    {id:"socialnu", type:"chips", label:"Waar ben je nu al actief?", opts:["Instagram","TikTok","Facebook","YouTube","LinkedIn","Nergens"]},
+    {id:"doelgroep", type:"chips", label:"Wie wil je bereiken?", opts:["Jongeren (16–25)","Volwassenen (25–45)","45+","Particulieren","Bedrijven","Iedereen"]},
+    {id:"adbudget", type:"single", label:"Budget voor advertenties per maand", opts:["Geen","Tot €250","€250–€500","€500–€1.000","Meer dan €1.000","Advies gewenst"]},
+    {id:"beheer", type:"single", label:"Wie doet de socials?", opts:["Ik zelf","Jullie doen het","Samen","Weet ik niet"]}
+  ]},
+  { id:"shop", show:[D_SHOP], titel:"Webshop", sub:"Online verkopen", vragen:[
+    {id:"producten", type:"single", label:"Hoeveel producten?", opts:["1–10","10–50","50–250","Meer dan 250"]},
+    {id:"soort", type:"chips", label:"Wat verkoop je?", opts:["Fysieke producten","Digitale producten","Diensten / boekingen","Abonnementen","Cadeaubonnen"]},
+    {id:"betaal", type:"chips", label:"Betaalmethoden", opts:["iDEAL","Creditcard","PayPal","Apple Pay","Klarna / achteraf","Bancontact","Weet ik niet"]},
+    {id:"verzend", type:"chips", label:"Verzending", opts:["PostNL","DHL","DPD","Afhalen","Eigen bezorging","Niet van toepassing"]},
+    {id:"koppeling", type:"chips", label:"Koppelingen", opts:["Boekhouding","Voorraadbeheer","Marktplaatsen (bol, Amazon)","Facturen automatisch","Geen"]}
+  ]},
+  { id:"soft", show:[D_KLOK,D_SOFT], titel:"Software & kloksysteem", sub:"Wat moet het kunnen?", vragen:[
+    {id:"softfunc", type:"chips", label:"Welke onderdelen?", opts:["In- en uitklokken","Urenregistratie","Pauzes bijhouden","Verlof & ziekte","Roosters / planning","Overwerk berekenen","Rapportages / export (CSV, Excel)","Export voor loonadministratie","Klantportaal","Facturatie","Meldingen / notificaties"]},
+    {id:"medew", type:"single", label:"Hoeveel medewerkers?", opts:["1–5","5–20","20–50","Meer dan 50"]},
+    {id:"apparaat", type:"chips", label:"Waarop wordt het gebruikt?", opts:["Mobiele telefoon","Tablet","Computer","Vaste tablet bij de ingang","Weet ik niet"]},
+    {id:"locatie", type:"single", label:"Waar wordt gewerkt?", opts:["Op één locatie","Meerdere locaties","Op locatie bij klanten","Thuis / hybride"]},
+    {id:"softwens", type:"textarea", label:"Beschrijf wat je nodig hebt", ph:"Wat moet het systeem voor jou oplossen?"}
+  ]},
+  { id:"sec", show:[D_SEC,D_ONDER], titel:"Beveiliging & onderhoud", sub:"Veilig en up-to-date blijven", vragen:[
+    {id:"secdeel", type:"chips", label:"Wat wil je laten doen?", opts:["Veiligheidscheck van mijn website","SSL / slotje","Back-ups","Malware-scan","Spam op formulieren stoppen","AVG & cookies in orde maken","Updates en onderhoud","Snelheidscontrole","Advies gewenst"]},
+    {id:"onderhoud", type:"single", label:"Hoe vaak wil je aanpassingen?", opts:["Nooit, alleen als het kapot is","Af en toe","Maandelijks","Wekelijks"]}
+  ]},
+  { id:"plan", titel:"Budget & planning", sub:"Laatste stap", vragen:[
+    {id:"budget", type:"single", label:"Budget", opts:["Tot €500","€500–€1.000","€1.000–€2.500","Meer dan €2.500","Weet ik nog niet"]},
+    {id:"start", type:"single", label:"Wanneer wil je starten?", opts:["Zo snel mogelijk","Binnen 1 maand","Binnen 3 maanden","Ik oriënteer me nog"]},
+    {id:"maandelijks", type:"single", label:"Wil je daarna maandelijks ondersteuning?", opts:["Ja","Nee","Graag eerst advies"]},
+    {id:"contactvia", type:"chips", label:"Hoe nemen we contact op?", opts:["WhatsApp","Bellen","E-mail","Afspraak op locatie","Videobellen"]},
+    {id:"opm", type:"textarea", label:"Nog iets dat we moeten weten?", ph:"Vrije opmerkingen"}
+  ]}
+];
+
+/* ===== OPBOUW ===== */
+const form = document.getElementById("form");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+SECTIES.forEach(s => {
+  const card = document.createElement("section");
+  card.className = "card" + (s.cls ? " " + s.cls : "");
+  card.id = "sec-" + s.id;
+  let html = `<div class="card-head"><div class="card-num"></div><h2>${esc(s.titel)}<small>${esc(s.sub)}</small></h2></div>`;
+  s.vragen.forEach(q => {
+    const hint = q.hint ? `<span class="hint">${esc(q.hint)}</span>` : "";
+    if (q.type === "text") {
+      html += `<div class="q"><label for="${q.id}">${esc(q.label)}${hint}</label>
+        <input class="form-control" id="${q.id}" name="${q.id}" type="text" placeholder="${esc(q.ph||"")}" autocomplete="off"></div>`;
+    } else if (q.type === "textarea") {
+      html += `<div class="q"><label for="${q.id}">${esc(q.label)}${hint}</label>
+        <textarea class="form-control" id="${q.id}" name="${q.id}" rows="3" placeholder="${esc(q.ph||"")}"></textarea></div>`;
+    } else {
+      const inType = q.type === "chips" ? "checkbox" : "radio";
+      const opts = q.opts.map(o => `<label class="chip"><input type="${inType}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("");
+      html += `<div class="q"><div class="lbl">${esc(q.label)}${hint}</div><div class="chips ${q.type==="single"?"single":""}">${opts}</div></div>`;
+    }
+  });
+  card.innerHTML = html;
+  s._el = card;
+  form.appendChild(card);
+});
+
+/* ===== HULPFUNCTIES ===== */
+function waarde(q){
+  if (q.type === "text" || q.type === "textarea") return form.elements[q.id].value.trim();
+  return [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value).join(", ");
+}
+function gekozenDiensten(){
+  return [...form.querySelectorAll('input[name="dienst"]:checked')].map(i => i.value);
+}
+function isZichtbaar(s){
+  if (!s.show) return true;
+  const g = gekozenDiensten();
+  return s.show.some(d => g.includes(d));
+}
+function werkSectiesBij(){
+  SECTIES.forEach(s => { s._el.hidden = !isZichtbaar(s); });
+}
+function berekenVoortgang(){
+  let totaal = 0, ingevuld = 0;
+  SECTIES.forEach(s => { if (!isZichtbaar(s)) return;
+    s.vragen.forEach(q => { totaal++; if (waarde(q)) ingevuld++; }); });
+  document.getElementById("progress").style.width = (totaal ? ingevuld/totaal*100 : 0) + "%";
+  document.getElementById("navStep").textContent = ingevuld + " ingevuld";
+}
+
+/* ===== OPSLAAN (veilig) ===== */
+function bewaar(){
+  try {
+    const data = {};
+    SECTIES.forEach(s => s.vragen.forEach(q => {
+      data[q.id] = (q.type==="text"||q.type==="textarea") ? form.elements[q.id].value
+        : [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i=>i.value);
+    }));
+    localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(data));
+  } catch(e){}
+}
+function herstel(){
+  try {
+    const data = JSON.parse(localStorage.getItem(OPSLAG_SLEUTEL) || "null");
+    if (!data) return;
+    SECTIES.forEach(s => s.vragen.forEach(q => {
+      const v = data[q.id]; if (v == null) return;
+      if (q.type==="text"||q.type==="textarea") form.elements[q.id].value = v;
+      else form.querySelectorAll(`input[name="${q.id}"]`).forEach(i => i.checked = v.includes(i.value));
+    }));
+  } catch(e){}
+}
+function bijwerken(){ werkSectiesBij(); bewaar(); berekenVoortgang(); }
+form.addEventListener("input", bijwerken);
+form.addEventListener("change", bijwerken);
+form.addEventListener("submit", e => e.preventDefault());
+
+/* ===== BERICHT ===== */
+function bouwBericht(){
+  let t = "*VRAGENLIJST MR-PROgrams*\n";
+  const naam = waarde(SECTIES[1].vragen[0]);
+  if (naam) t += `_${naam}_\n`;
+  let nr = 0;
+  SECTIES.forEach(s => {
+    if (!isZichtbaar(s)) return;
+    let blok = "";
+    s.vragen.forEach(q => { const v = waarde(q); if (v) blok += `• ${q.label}: ${v}\n`; });
+    nr++;
+    if (blok) t += `\n*${nr}. ${s.titel}*\n${blok}`;
+  });
+  return t.trim();
+}
+
+/* ===== ACTIES ===== */
+const toast = document.getElementById("toast");
+function toon(msg){ toast.textContent = msg; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"), 2600); }
+
+document.getElementById("sendBtn").addEventListener("click", () => {
+  const bericht = bouwBericht();
+  if (bericht.split("\n").length < 3) { toon("Vul eerst iets in"); return; }
+  window.open(`https://wa.me/${WHATSAPP_NUMMER}?text=${encodeURIComponent(bericht)}`, "_blank", "noopener");
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const bericht = bouwBericht();
+  try { await navigator.clipboard.writeText(bericht); toon("Gekopieerd!"); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = bericht; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); toon("Gekopieerd!"); } catch(_){ toon("Kopiëren mislukt"); }
+    ta.remove();
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Alle antwoorden wissen?")) return;
+  form.reset();
+  try { localStorage.removeItem(OPSLAG_SLEUTEL); } catch(e){}
+  bijwerken();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+herstel();
+bijwerken();
+</script>
+</body>
+</html>
