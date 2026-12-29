@@ -1817,113 +1817,131 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     <div class="form-container">
       <form action="https://formspree.io/f/mpwkzjky" method="POST" id="demoForm">
         <!-- SPECTACULAIRE FAQ SECTIE -->
-<section class="faq-section" id="veelgestelde-vragen">
-  <div class="faq-header">
-    <div class="feature-tag"><i class="fa-solid fa-circle-question"></i> Veelgestelde Vragen</div>
-    <h2>Alles over jouw website &amp; systemen</h2>
-    <p>Klik op een vraag voor direct antwoord over prijzen, SEO en maatwerk.</p>
-  </div>
+<!-- FormSubmit instellingen -->
+    <input type="hidden" name="_subject" value="Nieuwe Website / Demo Aanvraag — MR-PROgrams">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <!-- Honeypot tegen spam -->
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-  <div class="faq-grid">
-    <!-- Vraag 1 -->
-    <div class="faq-item active">
-      <button class="faq-question" type="button" aria-expanded="true">
-        <span class="faq-question-left">
-          <span class="faq-num">01</span>
-          <span>Wat kost een website laten maken of vernieuwen?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer" style="max-height: 220px;">
-        <div class="faq-answer-inner">
-          Een volledig nieuwe website heeft bij MR-PROgrams een richtprijs van <span class="faq-highlight">€350</span>.
-          Heb je al een site en wil je deze moderniseren? Een website vernieuwen kan al met een richtprijs van <span class="faq-highlight">€175</span>.
-          De exacte prijs hangt af van jouw wensen en extra functionaliteiten.
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="name">Jouw Naam / Bedrijfsnaam *</label>
+        <input type="text" id="name" name="naam" class="form-control" placeholder="Jan Jansen B.V." required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mailadres *</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="jouw@email.nl" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefoonnummer</label>
+        <input type="tel" id="phone" name="telefoon" class="form-control" placeholder="+31 6 12345678">
+      </div>
+
+      <!-- Apart budgetveld -->
+      <div class="form-group">
+        <label for="budget">Wat is jouw beschikbare budget? *</label>
+        <input type="text" id="budget" name="budget" class="form-control" placeholder="Bijv. €175, €350 of €600+" required>
+      </div>
+
+      <!-- Echte checkboxes met richtprijzen (altijd klikbaar en invulbaar) -->
+      <div class="form-group full">
+        <label>Welke dienst(en) wil je aanvragen? (Meerdere mogelijk)</label>
+        <div class="service-cards-grid">
+          <label class="service-card-badge active">
+            <input type="checkbox" name="diensten[]" value="Website laten maken (richtprijs €350)" checked hidden>
+            <div class="service-card-top">
+              <span>Website laten maken</span>
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="service-price">Richtprijs: €350</div>
+          </label>
+
+          <label class="service-card-badge">
+            <input type="checkbox" name="diensten[]" value="Website vernieuwen (richtprijs €175)" hidden>
+            <div class="service-card-top">
+              <span>Website vernieuwen</span>
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="service-price">Richtprijs: €175</div>
+          </label>
+
+          <label class="service-card-badge">
+            <input type="checkbox" name="diensten[]" value="In- / uitkloksysteem" hidden>
+            <div class="service-card-top">
+              <span>In- / uitkloksysteem</span>
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="service-price">Op maat / offerte</div>
+          </label>
+
+          <label class="service-card-badge">
+            <input type="checkbox" name="diensten[]" value="SEO verbeteren" hidden>
+            <div class="service-card-top">
+              <span>SEO verbeteren</span>
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="service-price">Op maat / uitbreiding</div>
+          </label>
         </div>
       </div>
-    </div>
 
-    <!-- Vraag 2 -->
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span class="faq-question-left">
-          <span class="faq-num">02</span>
-          <span>Kan ik een betaalbare website laten maken zonder kwaliteitsverlies?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer">
-        <div class="faq-answer-inner">
-          Ja. Een professionele website hoeft niet onnodig duur te zijn. Wij bekijken samen welke functies jouw bedrijf echt nodig heeft en bouwen een strakke, snelle oplossing binnen jouw budget.
+      <!-- Afspraak maken ja/nee + kalender en tijd -->
+      <div class="form-group full">
+        <label>Wil je gelijk een afspraak maken over de site / het systeem?</label>
+        <div class="appointment-toggle">
+          <label class="toggle-option active">
+            <input type="radio" name="afspraak_keuze" value="Nee, eerst mail/demo" checked hidden>
+            <i class="fa-solid fa-envelope-open-text"></i> Nee, eerst mail/demo
+          </label>
+          <label class="toggle-option">
+            <input type="radio" name="afspraak_keuze" value="Ja, afspraak inplannen" hidden>
+            <i class="fa-solid fa-calendar-check"></i> Ja, plan een afspraak
+          </label>
+        </div>
+
+        <div class="appointment-details" id="appointmentFields">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="appt_date">Kies een datum *</label>
+            <input type="date" id="appt_date" name="afspraak_datum" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="appt_time">Kies een tijdstip *</label>
+            <select id="appt_time" name="afspraak_tijd" class="form-control">
+              <option value="">-- Selecteer een tijd --</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="19:00 (Avond)">19:00 (Avond)</option>
+              <option value="20:00 (Avond)">20:00 (Avond)</option>
+            </select>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Vraag 3 -->
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span class="faq-question-left">
-          <span class="faq-num">03</span>
-          <span>Kan ik ook kiezen voor een in- en uitkloksysteem?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer">
-        <div class="faq-answer-inner">
-          Zeker! Wij ontwikkelen maatwerk in- en uitkloksystemen waarmee medewerkers eenvoudig via mobiel of tablet kunnen inklokken. Inclusief automatische urenrapportages en beveiligde cloud-opslag.
-        </div>
+      <div class="form-group full">
+        <label for="timeframe">Wanneer wil je starten?</label>
+        <select id="timeframe" name="starttermijn" class="form-control">
+          <option value="Zo snel mogelijk (Binnen 1 week)">Zo snel mogelijk (Binnen 1 week)</option>
+          <option value="Binnen 1 maand">Binnen 1 maand</option>
+          <option value="Oriënterend">Ik ben me nog aan het oriënteren</option>
+        </select>
       </div>
-    </div>
 
-    <!-- Vraag 4 -->
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span class="faq-question-left">
-          <span class="faq-num">04</span>
-          <span>Zijn de websites geschikt voor mobiele telefoons?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer">
-        <div class="faq-answer-inner">
-          Ja, wij ontwerpen <span class="faq-highlight">100% mobile-first</span>. Dat betekent dat jouw website razendsnel laadt en er perfect uitziet op telefoons, tablets en grote beeldschermen.
-        </div>
+      <div class="form-group full">
+        <label for="message">Beschrijf kort je wensen *</label>
+        <textarea id="message" name="bericht" rows="4" class="form-control" placeholder="Wat moet jouw ideale website of systeem kunnen?" required></textarea>
       </div>
-    </div>
 
-    <!-- Vraag 5 -->
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span class="faq-question-left">
-          <span class="faq-num">05</span>
-          <span>Wordt mijn website geoptimaliseerd voor Google (SEO)?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer">
-        <div class="faq-answer-inner">
-          Absoluut. Wij passen technische SEO (zoals snelle laadtijden, structured data en mobielvriendelijkheid) en inhoudelijke optimalisatie toe, zodat Google jouw bedrijf beter begrijpt en hoger toont.
-        </div>
-      </div>
     </div>
-
-    <!-- Vraag 6 -->
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">
-        <span class="faq-question-left">
-          <span class="faq-num">06</span>
-          <span>Kan ik direct een afspraak inplannen om mijn idee te bespreken?</span>
-        </span>
-        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-      </button>
-      <div class="faq-answer">
-        <div class="faq-answer-inner">
-          Ja! In het formulier hieronder kun je direct kiezen voor <span class="faq-highlight">“Ja, ik wil een afspraak maken”</span> en meteen een voorkeursdatum en tijdstip selecteren in de kalender.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
         <button type="submit" class="submit-btn">
           Verstuur & Ontvang Gratis Demo Link <i class="fa-solid fa-paper-plane"></i>
