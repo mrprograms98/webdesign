@@ -46,8 +46,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- JSON-LD Gestructureerde Data (CRUCIAAL VOOR GOOGLE & AI SEARCH ENGINES) -->
-<!-- GESTRUCTUREERDE BEDRIJFSGEGEVENS -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,6 +114,63 @@
         "@type": "Service",
         "name": "Maatwerk software",
         "description": "In- en uitkloksystemen en personeelssoftware op maat."
+      }
+    }
+  ]
+}
+</script>
+  <!-- FAQPage Structured Data voor betere Google-zichtbaarheid -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wat kost een website laten maken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Een nieuwe website op maat heeft bij MR-PROgrams een richtprijs vanaf €350. Wil je een bestaande website laten vernieuwen? Dat kan al met een richtprijs vanaf €175. De exacte prijs hangt af van jouw wensen en extra functies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan ik een goedkope website laten maken zonder kwaliteitsverlies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Een professionele website hoeft niet onnodig duur te zijn. Wij bekijken samen welke functies jouw bedrijf echt nodig heeft en bieden een oplossing die binnen jouw budget past."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wat zijn de mogelijkheden voor een in- en uitkloksysteem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wij bouwen maatwerk in- en uitkloksystemen waarmee personeel eenvoudig via mobiel of tablet kan inklokken, inclusief automatische urenrapportages en beveiligde cloud-opslag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zijn de websites geschikt voor mobiele telefoons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, alle websites worden 100% mobile-first ontwikkeld zodat ze perfect werken op mobiele telefoons, tablets en desktops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wordt mijn website geoptimaliseerd voor Google (SEO)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zeker. Wij passen zowel technische SEO als inhoudelijke optimalisatie toe, zodat zoekmachines zoals Google jouw website beter begrijpen en hoger ranken."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan ik een afspraak inplannen voor een website of demo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, via ons offerteformulier kun je direct aangeven of je een afspraak wilt inplannen en meteen een datum en tijdstip kiezen."
       }
     }
   ]
@@ -1145,6 +1200,282 @@
     font-size: 1.2rem !important;
   }
 }
+  /* ==========================================================================
+   SPECTACULAIRE FAQ SECTIE
+   ========================================================================== */
+.faq-section {
+  padding: 100px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.faq-header .feature-tag {
+  display: inline-block;
+  padding: 6px 18px;
+  background: rgba(0, 249, 255, 0.08);
+  border: 1px solid rgba(0, 249, 255, 0.3);
+  border-radius: 30px;
+  margin-bottom: 15px;
+}
+
+.faq-header h2 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #fff 30%, var(--cyan-neon) 80%, var(--magenta-neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.faq-header p {
+  color: #a0a5c0;
+  font-size: 1.15rem;
+}
+
+.faq-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.faq-item {
+  background: var(--glass-bg);
+  border: 1px solid rgba(0, 249, 255, 0.2);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+}
+
+.faq-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cyan-neon), var(--magenta-neon));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(0, 249, 255, 0.55);
+  box-shadow: 0 0 25px rgba(0, 249, 255, 0.15);
+  transform: translateX(4px);
+}
+
+.faq-item.active {
+  border-color: var(--cyan-neon);
+  box-shadow: 0 0 35px rgba(0, 249, 255, 0.22), inset 0 0 20px rgba(0, 249, 255, 0.05);
+}
+
+.faq-item.active::before {
+  opacity: 1;
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.faq-question-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-num {
+  font-size: 0.8rem;
+  color: var(--cyan-neon);
+  background: rgba(0, 249, 255, 0.1);
+  border: 1px solid rgba(0, 249, 255, 0.35);
+  padding: 5px 10px;
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+
+.faq-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 249, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan-neon);
+  font-size: 0.9rem;
+  transition: all 0.4s ease;
+}
+
+.faq-item.active .faq-icon {
+  background: var(--cyan-neon);
+  color: #050710;
+  transform: rotate(135deg);
+  box-shadow: 0 0 15px var(--cyan-neon);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, padding 0.45s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 26px 24px 72px;
+  color: #b8bed8;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.faq-highlight {
+  color: var(--cyan-neon);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   EXTRA FORMULIER STYLING (DIENSTEN, BUDGET & AFSPRAAK KALENDER)
+   ========================================================================== */
+.service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.service-card-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 249, 255, 0.2);
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.service-card-badge:hover {
+  border-color: var(--cyan-neon);
+  background: rgba(0, 249, 255, 0.08);
+}
+
+.service-card-badge.active {
+  background: rgba(0, 249, 255, 0.14);
+  border-color: var(--cyan-neon);
+  box-shadow: 0 0 18px rgba(0, 249, 255, 0.22);
+}
+
+.service-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.service-card-badge.active .service-card-top i {
+  color: var(--cyan-neon);
+}
+
+.service-price {
+  font-size: 0.9rem;
+  color: var(--cyan-neon);
+  font-weight: 700;
+}
+
+/* Afspraak Toggle */
+.appointment-toggle {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toggle-option {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #c4c9e2;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.toggle-option:hover {
+  border-color: var(--cyan-neon);
+}
+
+.toggle-option.active {
+  background: rgba(255, 0, 255, 0.15);
+  border-color: var(--magenta-neon);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.25);
+}
+
+/* Uitklapbaar kalender- en tijdblok */
+.appointment-details {
+  display: none;
+  margin-top: 18px;
+  padding: 20px;
+  background: rgba(5, 7, 16, 0.75);
+  border: 1px dashed rgba(0, 249, 255, 0.4);
+  border-radius: 14px;
+  animation: fadeSlideDown 0.35s ease;
+}
+
+.appointment-details.show {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Zorg dat het kalender-icoon wit/licht is op donkere achtergrond */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.2);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .faq-answer-inner { padding: 0 20px 20px 20px; }
+  .faq-header h2 { font-size: 1.8rem; }
+  .appointment-details.show { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body>
@@ -1299,52 +1630,112 @@
     </div>
   </section>
 
-  <!-- FAQ SECTIE -->
-<section class="detailed-section" id="veelgestelde-vragen">
+<!-- SPECTACULAIRE FAQ SECTIE -->
+<section class="faq-section" id="veelgestelde-vragen">
+  <div class="faq-header">
+    <div class="feature-tag"><i class="fa-solid fa-circle-question"></i> Veelgestelde Vragen</div>
+    <h2>Alles over jouw website &amp; systemen</h2>
+    <p>Klik op een vraag voor direct antwoord over prijzen, SEO en maatwerk.</p>
+  </div>
 
-  <h2>Veelgestelde vragen over een website laten maken</h2>
+  <div class="faq-grid">
+    <!-- Vraag 1 -->
+    <div class="faq-item active">
+      <button class="faq-question" type="button" aria-expanded="true">
+        <span class="faq-question-left">
+          <span class="faq-num">01</span>
+          <span>Wat kost een website laten maken of vernieuwen?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer" style="max-height: 220px;">
+        <div class="faq-answer-inner">
+          Een volledig nieuwe website heeft bij MR-PROgrams een richtprijs van <span class="faq-highlight">€350</span>.
+          Heb je al een site en wil je deze moderniseren? Een website vernieuwen kan al met een richtprijs van <span class="faq-highlight">€175</span>.
+          De exacte prijs hangt af van jouw wensen en extra functionaliteiten.
+        </div>
+      </div>
+    </div>
 
-  <div class="feature-text">
+    <!-- Vraag 2 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">02</span>
+          <span>Kan ik een betaalbare website laten maken zonder kwaliteitsverlies?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja. Een professionele website hoeft niet onnodig duur te zijn. Wij bekijken samen welke functies jouw bedrijf echt nodig heeft en bouwen een strakke, snelle oplossing binnen jouw budget.
+        </div>
+      </div>
+    </div>
 
-    <h3>Wat kost een website laten maken?</h3>
-    <p>
-      De prijs van een website hangt af van het ontwerp,
-      de functionaliteiten en de wensen van jouw bedrijf.
-      MR-PROgrams biedt betaalbare mogelijkheden voor ondernemers
-      die professioneel online zichtbaar willen zijn.
-    </p>
+    <!-- Vraag 3 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">03</span>
+          <span>Kan ik ook kiezen voor een in- en uitkloksysteem?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Zeker! Wij ontwikkelen maatwerk in- en uitkloksystemen waarmee medewerkers eenvoudig via mobiel of tablet kunnen inklokken. Inclusief automatische urenrapportages en beveiligde cloud-opslag.
+        </div>
+      </div>
+    </div>
 
-    <h3>Kan ik een goedkope website laten maken?</h3>
-    <p>
-      Ja. Een professionele website hoeft niet onnodig duur te zijn.
-      Wij bekijken samen welke functies jouw bedrijf nodig heeft
-      en welke oplossing binnen jouw budget past.
-    </p>
+    <!-- Vraag 4 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">04</span>
+          <span>Zijn de websites geschikt voor mobiele telefoons?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja, wij ontwerpen <span class="faq-highlight">100% mobile-first</span>. Dat betekent dat jouw website razendsnel laadt en er perfect uitziet op telefoons, tablets en grote beeldschermen.
+        </div>
+      </div>
+    </div>
 
-    <h3>Kan MR-PROgrams een professionele bedrijfswebsite maken?</h3>
-    <p>
-      Ja. Wij ontwikkelen moderne websites die geschikt zijn
-      voor bedrijven, zelfstandigen en ondernemers.
-    </p>
+    <!-- Vraag 5 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">05</span>
+          <span>Wordt mijn website geoptimaliseerd voor Google (SEO)?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Absoluut. Wij passen technische SEO (zoals snelle laadtijden, structured data en mobielvriendelijkheid) en inhoudelijke optimalisatie toe, zodat Google jouw bedrijf beter begrijpt en hoger toont.
+        </div>
+      </div>
+    </div>
 
-    <h3>Zijn de websites geschikt voor mobiele telefoons?</h3>
-    <p>
-      Wij ontwikkelen websites met aandacht voor mobiele apparaten,
-      tablets en desktops.
-    </p>
-
-    <h3>Wordt mijn website geoptimaliseerd voor Google?</h3>
-    <p>
-      Wij kunnen technische SEO en inhoudelijke optimalisatie
-      toepassen, zodat zoekmachines je website beter kunnen begrijpen.
-    </p>
-
-    <h3>Kan ik mijn website later uitbreiden?</h3>
-    <p>
-      Ja. Afhankelijk van de gekozen website kunnen later
-      extra pagina's, functies en koppelingen worden toegevoegd.
-    </p>
-
+    <!-- Vraag 6 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">06</span>
+          <span>Kan ik direct een afspraak inplannen om mijn idee te bespreken?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja! In het formulier hieronder kun je direct kiezen voor <span class="faq-highlight">“Ja, ik wil een afspraak maken”</span> en meteen een voorkeursdatum en tijdstip selecteren in de kalender.
+        </div>
+      </div>
+    </div>
   </div>
 </section>
   
@@ -1396,58 +1787,114 @@
 
     <div class="form-container">
       <form action="https://formspree.io/f/mpwkzjky" method="POST" id="demoForm">
-        <div class="form-grid">
-          
-          <div class="form-group">
-            <label for="name">Jouw Naam / Bedrijfsnaam *</label>
-            <input type="text" id="name" name="naam" class="form-control" placeholder="Jan Jansen B.V." required>
-          </div>
+        <!-- SPECTACULAIRE FAQ SECTIE -->
+<section class="faq-section" id="veelgestelde-vragen">
+  <div class="faq-header">
+    <div class="feature-tag"><i class="fa-solid fa-circle-question"></i> Veelgestelde Vragen</div>
+    <h2>Alles over jouw website &amp; systemen</h2>
+    <p>Klik op een vraag voor direct antwoord over prijzen, SEO en maatwerk.</p>
+  </div>
 
-          <div class="form-group">
-            <label for="email">E-mailadres *</label>
-            <input type="email" id="email" name="email" class="form-control" placeholder="jouw@email.nl" required>
-          </div>
-
-          <div class="form-group">
-            <label for="phone">Telefoonnummer</label>
-            <input type="tel" id="phone" name="telefoon" class="form-control" placeholder="+31 6 12345678">
-          </div>
-
-          <div class="form-group">
-            <label for="budget">Geschat Budget</label>
-            <select id="budget" name="budget">
-              <option value="€150 - €500">€150 - €500 (Basis Website)</option>
-              <option value="€500 - €1200">€500 - €1.200 (Maatwerk & SEO)</option>
-              <option value="€1200+">€1.200+ (Compleet Systeem / Inkloksysteem)</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label>Wat voor type dienst zoek je? (Meerdere mogelijk)</label>
-            <div class="checkbox-group">
-              <div class="check-badge active"><i class="fa-solid fa-check"></i> Webdesign op Maat</div>
-              <div class="check-badge"><i class="fa-solid fa-plus"></i> In/Uitkloksysteem</div>
-              <div class="check-badge"><i class="fa-solid fa-plus"></i> SEO Optimalisatie</div>
-              <div class="check-badge"><i class="fa-solid fa-plus"></i> Cyber Security Check</div>
-            </div>
-            <input type="hidden" name="gekozen_diensten" id="selected_services" value="Webdesign op Maat">
-          </div>
-
-          <div class="form-group full">
-            <label for="timeframe">Wanneer wil je starten?</label>
-            <select id="timeframe" name="starttermijn">
-              <option value="Zo snel mogelijk">Zo snel mogelijk (Binnen 1 week)</option>
-              <option value="Binnen 1 maand">Binnen 1 maand</option>
-              <option value="Orientering">Ik ben me nog aan het oriënteren</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label for="message">Beschrijf kort je wensen</label>
-            <textarea id="message" name="bericht" rows="4" class="form-control" placeholder="Wat moet jouw ideale website of systeem kunnen?"></textarea>
-          </div>
-
+  <div class="faq-grid">
+    <!-- Vraag 1 -->
+    <div class="faq-item active">
+      <button class="faq-question" type="button" aria-expanded="true">
+        <span class="faq-question-left">
+          <span class="faq-num">01</span>
+          <span>Wat kost een website laten maken of vernieuwen?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer" style="max-height: 220px;">
+        <div class="faq-answer-inner">
+          Een volledig nieuwe website heeft bij MR-PROgrams een richtprijs van <span class="faq-highlight">€350</span>.
+          Heb je al een site en wil je deze moderniseren? Een website vernieuwen kan al met een richtprijs van <span class="faq-highlight">€175</span>.
+          De exacte prijs hangt af van jouw wensen en extra functionaliteiten.
         </div>
+      </div>
+    </div>
+
+    <!-- Vraag 2 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">02</span>
+          <span>Kan ik een betaalbare website laten maken zonder kwaliteitsverlies?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja. Een professionele website hoeft niet onnodig duur te zijn. Wij bekijken samen welke functies jouw bedrijf echt nodig heeft en bouwen een strakke, snelle oplossing binnen jouw budget.
+        </div>
+      </div>
+    </div>
+
+    <!-- Vraag 3 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">03</span>
+          <span>Kan ik ook kiezen voor een in- en uitkloksysteem?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Zeker! Wij ontwikkelen maatwerk in- en uitkloksystemen waarmee medewerkers eenvoudig via mobiel of tablet kunnen inklokken. Inclusief automatische urenrapportages en beveiligde cloud-opslag.
+        </div>
+      </div>
+    </div>
+
+    <!-- Vraag 4 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">04</span>
+          <span>Zijn de websites geschikt voor mobiele telefoons?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja, wij ontwerpen <span class="faq-highlight">100% mobile-first</span>. Dat betekent dat jouw website razendsnel laadt en er perfect uitziet op telefoons, tablets en grote beeldschermen.
+        </div>
+      </div>
+    </div>
+
+    <!-- Vraag 5 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">05</span>
+          <span>Wordt mijn website geoptimaliseerd voor Google (SEO)?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Absoluut. Wij passen technische SEO (zoals snelle laadtijden, structured data en mobielvriendelijkheid) en inhoudelijke optimalisatie toe, zodat Google jouw bedrijf beter begrijpt en hoger toont.
+        </div>
+      </div>
+    </div>
+
+    <!-- Vraag 6 -->
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span class="faq-question-left">
+          <span class="faq-num">06</span>
+          <span>Kan ik direct een afspraak inplannen om mijn idee te bespreken?</span>
+        </span>
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ja! In het formulier hieronder kun je direct kiezen voor <span class="faq-highlight">“Ja, ik wil een afspraak maken”</span> en meteen een voorkeursdatum en tijdstip selecteren in de kalender.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
         <button type="submit" class="submit-btn">
           Verstuur & Ontvang Gratis Demo Link <i class="fa-solid fa-paper-plane"></i>
@@ -1589,5 +2036,87 @@
       }, 500);
     });
   </script>
+  <script>
+    // ==========================================================================
+// FAQ ACCORDEON INTERACTIE
+// ==========================================================================
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isActive = item.classList.contains('active');
+
+    // Sluit andere open vragen
+    document.querySelectorAll('.faq-item').forEach(other => {
+      other.classList.remove('active');
+      other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      other.querySelector('.faq-answer').style.maxHeight = null;
+    });
+
+    // Open de aangeklikte vraag als deze dicht was
+    if (!isActive) {
+      item.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// ==========================================================================
+// KIESBARE DIENSTEN MET RICHTPRIJZEN
+// ==========================================================================
+const serviceCards = document.querySelectorAll('.service-card-badge');
+const hiddenServices = document.getElementById('selected_services');
+
+serviceCards.forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('active');
+    const icon = card.querySelector('.service-card-top i');
+    icon.className = card.classList.contains('active')
+      ? 'fa-solid fa-check'
+      : 'fa-solid fa-plus';
+
+    const selected = Array.from(document.querySelectorAll('.service-card-badge.active'))
+      .map(c => c.getAttribute('data-service'));
+    hiddenServices.value = selected.join(', ');
+  });
+});
+
+// ==========================================================================
+// AFSPRAAK TOGGLE + KALENDERDATUM INSTELLEN
+// ==========================================================================
+const toggleOptions = document.querySelectorAll('.toggle-option');
+const apptFields = document.getElementById('appointmentFields');
+const apptChoiceInput = document.getElementById('appointment_choice');
+const apptDateInput = document.getElementById('appt_date');
+const apptTimeInput = document.getElementById('appt_time');
+
+// Zorg dat je geen datum in het verleden kunt kiezen
+if (apptDateInput) {
+  apptDateInput.min = new Date().toISOString().split('T')[0];
+}
+
+toggleOptions.forEach(opt => {
+  opt.addEventListener('click', () => {
+    toggleOptions.forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+
+    const wantsAppt = opt.getAttribute('data-appt') === 'ja';
+    if (wantsAppt) {
+      apptFields.classList.add('show');
+      apptChoiceInput.value = 'Ja, afspraak gewenst';
+      apptDateInput.required = true;
+      apptTimeInput.required = true;
+    } else {
+      apptFields.classList.remove('show');
+      apptChoiceInput.value = 'Nee, eerst mail/demo';
+      apptDateInput.required = false;
+      apptTimeInput.required = false;
+      apptDateInput.value = '';
+      apptTimeInput.value = '';
+    }
+  });
+});
+  </script>  
 </body>
 </html>
